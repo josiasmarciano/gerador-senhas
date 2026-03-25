@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SecurePass — Gerador de Senhas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🔒</text></svg>"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Fundo animado -->
+    <div class="bg-grid"></div>
+    <div class="bg-glow glow-1"></div>
+    <div class="bg-glow glow-2"></div>
+
+    <div class="wrapper">
+      <!-- Header -->
+      <header class="site-header">
+        <div class="logo">
+          <span class="logo-icon">
+            <svg
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+          </span>
+          <span class="logo-text">Secure<strong>Pass</strong></span>
+        </div>
+        <p class="tagline">Proteção real começa aqui</p>
+      </header>
+
+      <!-- Card principal -->
+      <main class="card">
+        <!-- Seção de exibição da senha -->
+        <section class="password-display-section">
+          <div class="password-display" id="password-display">
+            <span class="password-text" id="password-text"
+              >Clique em Gerar</span
+            >
+            <div class="display-actions">
+              <button
+                class="icon-btn"
+                id="copy-btn"
+                title="Copiar senha"
+                aria-label="Copiar senha"
+              >
+                <svg
+                  id="copy-icon"
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                  <path
+                    d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"
+                  ></path>
+                </svg>
+                <svg
+                  id="check-icon"
+                  class="hidden"
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </button>
+            </div>
+          </div>
+          <div class="copy-toast" id="copy-toast">✓ Senha copiada!</div>
+        </section>
+
+        <!-- Indicador de força -->
+        <section class="strength-section">
+          <div class="strength-header">
+            <span class="strength-label">Força da senha</span>
+            <span class="strength-value" id="strength-value">—</span>
+          </div>
+          <div class="strength-bar-track">
+            <div class="strength-bar-fill" id="strength-bar"></div>
+          </div>
+          <div class="crack-time" id="crack-time">
+            <span class="crack-icon">⏱</span>
+            <span id="crack-time-text"
+              >Gere uma senha para ver a estimativa</span
+            >
+          </div>
+        </section>
+
+        <!-- Divisor -->
+        <div class="section-divider"></div>
+
+        <!-- Controles -->
+        <section class="controls-section">
+          <!-- Tamanho -->
+          <div class="control-row">
+            <label class="control-label" for="length-slider">
+              Tamanho
+              <span class="control-value" id="length-display">16</span>
+            </label>
+            <div class="slider-wrapper">
+              <input
+                type="range"
+                id="length-slider"
+                min="8"
+                max="32"
+                value="16"
+                class="slider"
+              />
+              <div class="slider-track-fill" id="slider-fill"></div>
+            </div>
+            <div class="slider-limits"><span>8</span><span>32</span></div>
+          </div>
+
+          <!-- Checkboxes -->
+          <div class="options-grid">
+            <label class="option-toggle" for="opt-upper">
+              <input type="checkbox" id="opt-upper" checked />
+              <span class="toggle-track">
+                <span class="toggle-thumb"></span>
+              </span>
+              <span class="option-label">
+                <span class="option-icon">A</span>
+                Maiúsculas
+              </span>
+            </label>
+
+            <label class="option-toggle" for="opt-lower">
+              <input type="checkbox" id="opt-lower" checked />
+              <span class="toggle-track">
+                <span class="toggle-thumb"></span>
+              </span>
+              <span class="option-label">
+                <span class="option-icon">a</span>
+                Minúsculas
+              </span>
+            </label>
+
+            <label class="option-toggle" for="opt-numbers">
+              <input type="checkbox" id="opt-numbers" checked />
+              <span class="toggle-track">
+                <span class="toggle-thumb"></span>
+              </span>
+              <span class="option-label">
+                <span class="option-icon">1</span>
+                Números
+              </span>
+            </label>
+
+            <label class="option-toggle" for="opt-symbols">
+              <input type="checkbox" id="opt-symbols" />
+              <span class="toggle-track">
+                <span class="toggle-thumb"></span>
+              </span>
+              <span class="option-label">
+                <span class="option-icon">#</span>
+                Símbolos
+              </span>
+            </label>
+          </div>
+        </section>
+
+        <!-- Botão gerar -->
+        <section class="generate-section">
+          <button class="btn-generate" id="generate-btn">
+            <span class="btn-icon">
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <polyline points="23 4 23 10 17 10"></polyline>
+                <polyline points="1 20 1 14 7 14"></polyline>
+                <path
+                  d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"
+                ></path>
+              </svg>
+            </span>
+            <span class="btn-label">Gerar Nova Senha</span>
+          </button>
+        </section>
+      </main>
+
+      <!-- Histórico -->
+      <section class="history-section" id="history-section">
+        <h2 class="history-title">
+          <svg
+            width="15"
+            height="15"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+          </svg>
+          Últimas senhas
+        </h2>
+        <ul class="history-list" id="history-list">
+          <li class="history-empty">Nenhuma senha gerada ainda</li>
+        </ul>
+      </section>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
